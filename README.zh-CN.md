@@ -204,8 +204,13 @@ sing-box-sub list
 - `config_template_no_groups_tun_VN.json`
 - `sb-config-1.12.json`
 - `sb-config-1.14.json`
+- `sb-config-1.15.json`
 
 默认模板是 `sb-config-1.14.json`。
+
+使用 sing-box 1.15 时，可以指定 `--template sb-config-1.15.json`。此模板基于 1.14 模板，按 [1.15 TUN 迁移说明](https://sing-box.sagernet.org/migration/#migrate-tun-stack) 移除了 `stack` 字段，以使用新的默认 TCP/IP 栈。
+
+远程规则集使用共享 HTTP client `download-direct`，通过 `route.default_http_client` 统一直连下载，替代已弃用的 `download_detour`。需要单独调整某个规则集的下载方式时，可以设置该规则集的 `http_client`。
 
 当 `--template` 是内置模板名时，会优先使用打包进二进制的模板。也支持 `./template.json`、`/path/to/template.json` 这类路径，以及 HTTP/HTTPS 模板 URL。
 
