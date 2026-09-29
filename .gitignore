@@ -3,3 +3,4 @@
 /dist/
 config.json
 tmp
+.DS_Store
