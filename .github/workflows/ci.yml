@@ -58,6 +58,11 @@ jobs:
           go run ./cmd/sing-box-subscribe-cli "$RUNNER_TEMP/subscription.txt" \
             --template sb-config-1.15.json --out "$RUNNER_TEMP/config.json"
           cd "$RUNNER_TEMP"
+          # sing-box check does not dial the HTTP client used to fetch remote rule sets.
+          jq -e '
+            [.outbounds[] | select(. == {type: "direct", tag: .tag}) | .tag] as $empty_direct |
+            all(.http_clients[] | .detour; IN($empty_direct[]) | not)
+          ' config.json
           ./sing-box check -c config.json 2>&1 | tee sing-box-check.log
           if grep -qi 'deprecated' sing-box-check.log; then
             echo "::error::sing-box reported a deprecated configuration option"
