@@ -101,7 +101,7 @@
       "tag": "OpenAI",
       "type": "selector",
       "outbounds": ["TaiWan", "Singapore", "Japan", "America", "Others"],
-      "default": "America"
+      "default": "Singapore"
     },
     {
       "tag": "Claude",
@@ -112,7 +112,8 @@
     {
       "tag": "Google",
       "type": "selector",
-      "outbounds": ["HongKong", "TaiWan", "Singapore", "Japan", "America", "Others"]
+      "outbounds": ["HongKong", "TaiWan", "Singapore", "Japan", "America", "Others"],
+      "default": "Japan"
     },
     {
       "tag": "Telegram",
@@ -301,7 +302,7 @@
         "outbound": "Claude"
       },
       {
-        "rule_set": ["geosite-youtube", "geoip-google", "geosite-google", "geosite-github"],
+        "rule_set": ["geosite-youtube", "geoip-google", "geosite-google", "geosite-google-gemini", "geosite-github"],
         "outbound": "Google"
       },
       {
@@ -401,6 +402,12 @@
         "type": "remote",
         "format": "binary",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/google.srs"
+      },
+      {
+        "tag": "geosite-google-gemini",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/google-gemini.srs"
       },
       {
         "tag": "geosite-github",
