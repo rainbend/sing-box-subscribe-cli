@@ -204,8 +204,13 @@ Bundled templates:
 - `config_template_no_groups_tun_VN.json`
 - `sb-config-1.12.json`
 - `sb-config-1.14.json`
+- `sb-config-1.15.json`
 
 The default template is `sb-config-1.14.json`.
+
+For sing-box 1.15, select `--template sb-config-1.15.json`. This template is based on the 1.14 template and removes the `stack` field to use the new default TCP/IP stack, following the [1.15 TUN migration guide](https://sing-box.sagernet.org/migration/#migrate-tun-stack).
+
+Remote rule-sets use the shared HTTP client `download-direct` through `route.default_http_client` to preserve direct downloads, replacing the deprecated `download_detour` field. Set `http_client` on an individual rule-set to override its download settings.
 
 When `--template` is a bundled template name, the bundled template is used first. Template paths such as `./template.json` and `/path/to/template.json` are also supported, as are HTTP/HTTPS template URLs.
 

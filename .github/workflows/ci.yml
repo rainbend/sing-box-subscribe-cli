@@ -25,6 +25,45 @@ jobs:
       - name: Test
         run: go test ./...
 
+      - name: Download latest sing-box 1.15 release
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: SagerNet/sing-box
+        shell: bash
+        run: |
+          tag=$(gh api graphql --paginate -f query='
+            query($endCursor: String) {
+              repository(owner: "SagerNet", name: "sing-box") {
+                releases(first: 100, after: $endCursor) {
+                  nodes { tagName publishedAt isDraft }
+                  pageInfo { hasNextPage endCursor }
+                }
+              }
+            }' | jq -ers '
+              [.[].data.repository.releases.nodes[] |
+               select(.isDraft == false and (.tagName | startswith("v1.15.")))] |
+              max_by(.publishedAt).tagName // error("No published sing-box 1.15 release")')
+
+          package="sing-box-${tag#v}-linux-amd64"
+          gh release download "$tag" --pattern "$package.tar.gz"
+          gh release verify-asset "$tag" "$package.tar.gz"
+          tar -xzf "$package.tar.gz" --strip-components=1 "$package/sing-box"
+          ./sing-box version
+
+      - name: Check generated sing-box 1.15 config
+        shell: bash
+        run: |
+          printf '%s\n' 'socks5://192.0.2.1:1080#JP-test' > "$RUNNER_TEMP/subscription.txt"
+          go run ./cmd/sing-box-subscribe-cli "$RUNNER_TEMP/subscription.txt" \
+            --template sb-config-1.15.json --out "$RUNNER_TEMP/config.json"
+          cd "$RUNNER_TEMP"
+          ./sing-box check -c config.json 2>&1 | tee sing-box-check.log
+          if grep -qi 'deprecated' sing-box-check.log; then
+            echo "::error::sing-box reported a deprecated configuration option"
+            exit 1
+          fi
+
   build:
     name: Build
     needs: test

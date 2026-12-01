@@ -35,6 +35,7 @@
 - `config_template_no_groups_tun_VN.json`
 - `sb-config-1.12.json`
 - `sb-config-1.14.json`
+- `sb-config-1.15.json`
 
 生成配置时默认使用内置模板 `sb-config-1.14.json`；显式传入 `--template sb-config-1.14.json` 仍会优先读取内置模板名。显式路径和 HTTP/HTTPS URL 仍然可用。显式路径包含 `/`、`\`、`./`、`../` 或绝对路径时会按文件路径读取。
 
